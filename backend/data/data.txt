@@ -1,0 +1,91 @@
+Тут ответы на задачи
+
+# Задача 1
+def navi(number):
+    return number % 2 == 0
+
+# Задача 2
+def navi(numbers):
+    count = 0
+    for num in numbers:
+        if num > 0:
+            count += 1
+    return count
+
+# Задача 3
+def navi(numbers):
+    max_num = numbers[0]
+    for num in numbers:
+        if num > max_num:
+            max_num = num
+    return max_num
+
+# Задача 4
+def navi(n):
+    table = []
+    for i in range(1, n + 1):
+        row = []
+        for j in range(1, n + 1):
+            row.append(i * j)
+        table.append(row)
+    return table
+
+# Задача 5
+def navi(numbers):
+    result = []
+    for num in numbers:
+        if num % 2 == 0:
+            result.append(num)
+    return result
+
+# Задача 6
+def navi(n):
+    if n < 2:
+        return False
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True
+
+# Задача 7
+def navi(n):
+    fib = [0]
+    if n >= 1:
+        fib.append(1)
+    a, b = 0, 1
+    while True:
+        c = a + b
+        if c > n:
+            break
+        fib.append(c)
+        a, b = b, c
+    return fib
+
+# Задача 8
+def navi(n):
+    matrix = [[0] * n for _ in range(n)]
+    top, bottom, left, right = 0, n - 1, 0, n - 1
+    num = 1
+    
+    while top <= bottom and left <= right:
+        for i in range(left, right + 1):
+            matrix[top][i] = num
+            num += 1
+        top += 1
+        
+        for i in range(top, bottom + 1):
+            matrix[i][right] = num
+            num += 1
+        right -= 1
+        
+        for i in range(right, left - 1, -1):
+            matrix[bottom][i] = num
+            num += 1
+        bottom -= 1
+        
+        for i in range(bottom, top - 1, -1):
+            matrix[i][left] = num
+            num += 1
+        left += 1
+    
+    return matrix
